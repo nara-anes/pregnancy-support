@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f9f6f2" name="theme-color"/>
+<title>栄養｜出産に向けたからだづくり</title>
+<style>
+/* Nutrition page styles are strictly scoped to #pwa-nutrition. */
+#pwa-nutrition { --n-green:#477b6c; --n-dark:#383a36; --n-mute:#6f746d; --n-border:#ece9e3; --n-bg:#f9f6f2; --n-card:#fff; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; color:var(--n-dark); background:var(--n-bg); min-height:100vh; line-height:1.75; box-sizing:border-box; }
+#pwa-nutrition *,#pwa-nutrition *::before,#pwa-nutrition *::after { box-sizing:border-box; }
+#pwa-nutrition .n-shell { max-width:630px; margin:0 auto; padding:22px 18px 64px; }
+#pwa-nutrition .n-eyebrow { color:var(--n-green); font-weight:750; font-size:12px; letter-spacing:.09em; margin:0 0 8px; }
+#pwa-nutrition h1 { font-size:27px; line-height:1.4; letter-spacing:-.03em; margin:0 0 10px; }
+#pwa-nutrition h2 { font-size:20px; line-height:1.5; margin:0 0 10px; }
+#pwa-nutrition h3 { font-size:16px; line-height:1.5; margin:19px 0 6px; }
+#pwa-nutrition p { margin:0 0 12px; }
+#pwa-nutrition .n-lead { color:var(--n-mute); font-size:14px; margin:0 0 22px; }
+#pwa-nutrition .n-hero { padding:26px 22px; border-radius:24px; background:#fff; border:1px solid #eeeae3; box-shadow:0 6px 22px #6d564208; margin-bottom:22px; position:relative; overflow:hidden; }
+
+#pwa-nutrition .n-hero p { max-width:480px; position:relative; z-index:1; }
+#pwa-nutrition .n-note { background:#f0f5f1; padding:13px 15px; border-radius:13px; font-size:13px; color:#315449; margin:17px 0; }
+#pwa-nutrition .n-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#pwa-nutrition button { font:inherit; }
+#pwa-nutrition .n-tile { text-align:left; border:1px solid var(--n-border); border-radius:18px; padding:15px; background:var(--n-card); color:inherit; min-height:166px; cursor:pointer; box-shadow:0 4px 17px #6d564209; transition:transform .12s,border-color .12s; }
+#pwa-nutrition .n-tile:active { transform:scale(.985); }
+#pwa-nutrition .n-tile:focus-visible,#pwa-nutrition .n-back:focus-visible { outline:3px solid #75a999; outline-offset:3px; }
+#pwa-nutrition .n-icon-wrap { display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:14px; margin-bottom:12px; background:#fff0de; }
+#pwa-nutrition .n-tile:nth-child(1) .n-icon-wrap { background:#fce9ed; }
+#pwa-nutrition .n-tile:nth-child(2) .n-icon-wrap { background:#fff0de; }
+#pwa-nutrition .n-tile:nth-child(3) .n-icon-wrap { background:#e6f0fa; }
+#pwa-nutrition .n-tile:nth-child(4) .n-icon-wrap { background:#e8f3ea; }
+#pwa-nutrition .n-menu-icon { width:26px; height:26px; color:#4b6257; display:block; }
+#pwa-nutrition .n-food-icon { display:flex; align-items:center; justify-content:center; margin:0 auto 7px; width:44px; height:44px; border-radius:12px; background:#e8f3ea; }
+#pwa-nutrition .n-food-icon svg { width:25px; height:25px; color:#4b6257; }
+#pwa-nutrition .n-tile strong { font-size:15px; display:block; line-height:1.5; }
+#pwa-nutrition .n-tile small { display:block; font-size:12px; color:var(--n-mute); line-height:1.6; margin-top:5px; }
+#pwa-nutrition .n-tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em; background:#e8f2ed; color:var(--n-green); border-radius:50px; padding:3px 10px; margin:0 0 8px; }
+#pwa-nutrition .n-panel { background:#fff; border-radius:20px; border:1px solid var(--n-border); padding:21px 19px; margin:17px 0; }
+#pwa-nutrition .n-foods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:16px 0; }
+#pwa-nutrition .n-food { background:#fff; border:1px solid #ece9e3; border-radius:14px; padding:12px 9px; text-align:center; font-size:13px; }
+
+#pwa-nutrition .n-food small { display:block; color:var(--n-mute); font-size:11px; }
+#pwa-nutrition .n-list { margin:0; padding-left:1.3em; }
+#pwa-nutrition .n-list li { margin:8px 0; }
+#pwa-nutrition .n-callout { border-left:4px solid #75a999; border-radius:0 10px 10px 0; background:#f1f6f2; padding:13px 15px; margin:18px 0; font-size:14px; }
+#pwa-nutrition .n-disclaimer { font-size:12px; color:var(--n-mute); border-top:1px solid var(--n-border); padding-top:17px; margin-top:26px; }
+#pwa-nutrition .n-back { border:1px solid #d5e1d9; background:white; padding:8px 14px; border-radius:30px; color:var(--n-green); font-weight:700; cursor:pointer; margin-bottom:20px; }
+#pwa-nutrition a { color:var(--n-green); text-underline-offset:3px; }
+#pwa-nutrition [hidden] { display:none !important; }
+#pwa-nutrition .n-reference { font-size:12px; color:var(--n-mute); margin-top:25px; }
+#pwa-nutrition .n-reference li { margin:7px 0; }
+@media (min-width:600px) { #pwa-nutrition .n-shell { padding:34px 28px 80px; } #pwa-nutrition .n-grid { gap:16px; } #pwa-nutrition .n-tile { min-height:175px; padding:20px; } #pwa-nutrition .n-foods { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:reduce) { #pwa-nutrition .n-tile {transition:none;} }
+
+/* Explicit title/subtitle line breaks on all menu cards */
+#pwa-nutrition .n-tile strong, #pwa-nutrition .n-tile small {display:block;}
+#pwa-nutrition .n-tile small {margin-top:6px;}
+/* Text-only food lists: no individual food pictograms */
+#pwa-nutrition .n-food-list {margin:8px 0 15px;}
+#pwa-nutrition .n-food-list p {margin:0; padding:10px 0; border-bottom:1px solid #eeece6; font-size:14px;}
+#pwa-nutrition .n-food-list p:last-child {border-bottom:0;}
+#pwa-nutrition .n-food-list strong {display:block; font-size:13px; margin-bottom:3px; color:#477b6c;}
+
+/* Discreet single reference block */
+#pwa-nutrition .n-reference {margin-top:28px;padding-top:14px;border-top:1px solid #ece9e3;font-size:11px;line-height:1.65;color:#858982;}
+#pwa-nutrition .n-reference strong {font-size:11px;font-weight:500;color:#858982;}
+#pwa-nutrition .n-reference ol {padding-left:1.5em;margin:6px 0 10px;}
+#pwa-nutrition .n-reference li {margin:3px 0;}
+#pwa-nutrition .n-reference a {color:#77867c;text-decoration-thickness:1px;}
+#pwa-nutrition .n-reference .n-disclaimer {font-size:11px;border-top:0;padding-top:5px;margin-top:8px;}
+</style>
+</head>
+<body style="margin:0">
+<main id="pwa-nutrition">
+<div class="n-shell"><a href="index.html" style="display:block;padding:10px 0;margin:0 0 12px;color:#477b6c;font-size:14px;text-decoration:none;font-weight:600">‹ ホームに戻る</a>
+<section aria-labelledby="n-title" id="n-home">
+<div class="n-hero">
+<p class="n-eyebrow">NUTRITION / 栄養</p>
+<h1 id="n-title">食事でからだを支える</h1>
+<p class="n-lead" style="margin:0">妊娠中の貧血・鉄・葉酸について、基本的な情報を紹介します。</p>
+</div>
+<p class="n-eyebrow">まずは気になるテーマから</p>
+<div class="n-grid">
+<button class="n-tile" data-n-open="anemia" type="button"><span class="n-icon-wrap"><svg aria-hidden="true" class="n-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3c-1.8 3.3-5 6.3-5 10a5 5 0 0 0 10 0c0-3.7-3.2-6.7-5-10Z"></path><path d="M10 15a2 2 0 0 0 2 2"></path></svg></span><span class="n-tag">まず知りたい</span><strong>妊娠中の貧血</strong><small>貧血が起こりやすい理由</small></button>
+<button class="n-tile" data-n-open="iron" type="button"><span class="n-icon-wrap"><svg aria-hidden="true" class="n-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 3v6a2 2 0 0 0 4 0V3"></path><path d="M6 3v18"></path><path d="M18 3c-3 3-4 7-4 11h4V3Z"></path><path d="M18 14v7"></path></svg></span><span class="n-tag">食事のヒント</span><strong>鉄を含む食品</strong><small>食品の例と食べ方</small></button>
+<button class="n-tile" data-n-open="care" type="button"><span class="n-icon-wrap"><svg aria-hidden="true" class="n-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 3v5a5 5 0 0 0 10 0V3"></path><path d="M4 3h4M14 3h4"></path><path d="M11 13v3a4 4 0 0 0 8 0v-2"></path><circle cx="19" cy="12" r="2"></circle></svg></span><span class="n-tag">大切な確認</span><strong>貧血を指摘されたら</strong><small>健診・治療について</small></button>
+<button class="n-tile" data-n-open="folate" type="button"><span class="n-icon-wrap"><svg aria-hidden="true" class="n-menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 21v-9"></path><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8ZM12 16c0-6 3-9 8-9 0 5-3 9-8 9Z"></path></svg></span><span class="n-tag">妊娠初期に重要</span><strong>葉酸について</strong><small>妊娠初期の葉酸</small></button>
+</div>
+<div class="n-note">このページは一般的な健康情報です。食事やサプリメントについて個別の指示がある場合は、担当医の指示を優先してください。</div>
+</section>
+<article class="n-article" data-n-page="anemia" hidden="" id="n-anemia">
+<button class="n-back" data-n-back="" type="button">← 栄養トップへ</button>
+<p class="n-eyebrow">01 / 貧血を知る</p><h2 tabindex="-1">妊娠中はなぜ貧血になりやすい？</h2><div class="n-panel"><p>妊娠中は、お母さんの血液量が増えて血液が薄まることや、鉄の必要量が増えることにより、貧血になりやすくなります。</p><p>貧血があると、動悸・息切れ・めまいなどがみられることがあります。</p><p>妊婦健診では、血液検査で貧血の有無を確認します。</p></div></article>
+<article class="n-article" data-n-page="iron" hidden="" id="n-iron">
+<button class="n-back" data-n-back="" type="button">← 栄養トップへ</button>
+<p class="n-eyebrow">02 / 食事のヒント</p><h2 tabindex="-1">鉄を含む食品</h2><div class="n-panel"><p>鉄は、肉・魚介類・大豆製品・野菜などに含まれています。</p><h3>鉄を含む食品の例</h3><div class="n-food-list"><p><strong>肉類</strong>赤身の肉（牛肉など）</p><p><strong>魚介類</strong>かつお、あさり</p><p><strong>大豆製品</strong>納豆、高野豆腐</p><p><strong>野菜</strong>小松菜、ほうれん草</p></div><p>主食・主菜・副菜を組み合わせた食事を基本に、鉄を含む食品を取り入れましょう。</p></div><div class="n-callout">妊娠中は肉や魚介類を十分に加熱して食べましょう。</div></article>
+<article class="n-article" data-n-page="care" hidden="" id="n-care">
+<button class="n-back" data-n-back="" type="button">← 栄養トップへ</button>
+<p class="n-eyebrow">03 / 検査と相談</p><h2 tabindex="-1">貧血を指摘されたら</h2><div class="n-panel"><p>妊婦健診の血液検査で貧血を確認します。</p><p>貧血がある場合は、健診結果に応じて医療者が必要な対応を判断します。</p></div><div class="n-callout">鉄剤やサプリメントについては、担当医療者に相談してください。</div></article>
+<article class="n-article" data-n-page="folate" hidden="" id="n-folate">
+<button class="n-back" data-n-back="" type="button">← 栄養トップへ</button>
+<p class="n-eyebrow">04 / 妊娠初期に重要</p><h2 tabindex="-1">葉酸について</h2><div class="n-panel"><p>葉酸は、赤ちゃんの神経管閉鎖障害のリスクを減らすため、妊娠前から妊娠初期に十分にとることが大切です。</p><p>妊娠を計画している方や妊娠初期の方には、通常の食事に加え、サプリメントなどから<strong>葉酸400µg/日</strong>を摂取することがすすめられています。</p></div><div class="n-panel"><h3>葉酸を含む食品の例</h3><div class="n-food-list"><p><strong>野菜</strong>ほうれん草、ブロッコリー、アスパラガス、枝豆</p><p><strong>大豆製品</strong>納豆</p><p><strong>果物</strong>いちご</p></div></div><div class="n-callout">妊娠がわかってから葉酸サプリメントを飲み始めた方も、摂取について不明な点があれば担当医療者に相談してください。</div></article>
+<footer class="n-reference">
+<strong>参考資料</strong>
+<ol>
+<li><a href="https://prenatal.cfa.go.jp/pregnancy-and-childbirth/body-changes.html" rel="noopener noreferrer" target="_blank">こども家庭庁：妊娠中のからだの変化・栄養</a></li>
+<li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html" rel="noopener noreferrer" target="_blank">厚生労働省：日本人の食事摂取基準（2025年版）</a></li>
+<li><a href="https://www.nibn.go.jp/eiken/ninsanpu/faq.html" rel="noopener noreferrer" target="_blank">国立健康・栄養研究所：妊産婦のための食生活指針 Q&amp;A</a></li>
+</ol>
+<p class="n-disclaimer">本コンテンツは研究用PWAの試作版です。患者向け公開前に、産科・栄養の専門職による内容確認と、施設の診療方針に合わせた調整を行ってください。</p>
+</footer>
+</div>
+</main>
+<script>
+/* IIFE keeps state and event handling isolated from existing PWA scripts. */
+(function () {
+  'use strict';
+  const root = document.getElementById('pwa-nutrition');
+  if (!root) return;
+  const home = root.querySelector('#n-home');
+  const pages = Array.from(root.querySelectorAll('[data-n-page]'));
+  const known = new Set(pages.map(p => p.dataset.nPage));
+  function show(page) {
+    const target = known.has(page) ? page : '';
+    home.hidden = Boolean(target);
+    pages.forEach(item => { item.hidden = item.dataset.nPage !== target; });
+    const heading = target ? root.querySelector('[data-n-page="' + target + '"] h2') : root.querySelector('#n-title');
+    if (heading && target) heading.focus({preventScroll:true});
+    root.scrollIntoView({behavior:'instant',block:'start'});
+  }
+  root.addEventListener('click', e => {
+    const open = e.target.closest('[data-n-open]');
+    if (open && root.contains(open)) return show(open.dataset.nOpen);
+    const back = e.target.closest('[data-n-back]');
+    if (back && root.contains(back)) show('');
+  });
+  // Optional integration: window.pwaNutritionShow('iron') or window.pwaNutritionShow('')
+  window.pwaNutritionShow = show;
+})();
+</script>
+</body>
+</html>
